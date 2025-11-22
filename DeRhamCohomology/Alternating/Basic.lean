@@ -1,7 +1,8 @@
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Algebra.Module.Alternating.Basic
-import Mathlib.Analysis.NormedSpace.Alternating.Basic
-import Mathlib.Analysis.NormedSpace.OperatorNorm.Mul
+import Mathlib.Analysis.Normed.Module.Alternating.Basic
+import Mathlib.Analysis.Normed.Operator.Mul
+
 
 noncomputable section
 suppress_compilation
@@ -28,6 +29,7 @@ def _root_.LinearIsometryEquiv.flipAlternating :
   right_inv := sorry
   norm_map' := sorry
 
+
 -- TODO work out LinearIsometryEquiv from above to use here
 def compContinuousAlternatingMap₂ (f : N →L[𝕜] N' →L[𝕜] N'')
     (g : M [⋀^ι]→L[𝕜] N) (h : M' [⋀^ι']→L[𝕜] N') : M [⋀^ι]→L[𝕜] M' [⋀^ι']→L[𝕜] N'' where
@@ -53,6 +55,21 @@ theorem compContinuousAlternatingMap₂_lsmul_apply
   rfl
 
 end ContinuousLinearMap
+
+namespace ContinuousAlternatingMap
+variable
+  {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {M : Type*} [NormedAddCommGroup M] [NormedSpace 𝕜 M]
+  {M' : Type*} [NormedAddCommGroup M'] [NormedSpace 𝕜 M']
+  {N : Type*} [NormedAddCommGroup N] [NormedSpace 𝕜 N]
+  {ι : Type*} [Fintype ι]
+  {ι' : Type*} [Fintype ι']
+
+
+--TODO: Move to Mathlib.Topology.Algebra.Module.Alternating.Basic
+theorem compContinuousAlternatingMapCLM_cont :
+  Continuous (ContinuousAlternatingMap.compContinuousLinearMapCLM : (M →L[𝕜] M') → (M' [⋀^ι]→L[𝕜] N) →L[𝕜] (M [⋀^ι]→L[𝕜] N))
+  := sorry
 
 namespace ContinuousMultilinearMap
 
