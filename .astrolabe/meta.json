@@ -1,463 +1,144 @@
 {
   "nodes": {
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.norm_uncurryFin_le": {
+    "DeRhamCohomology.DifferentialForm.ederiv_ederiv": {
+      "size": 1.9,
+      "effect": "double-ring"
+    },
+    "DeRhamCohomology.VectorBundle.Alternating.Bundle.continuousAlternatingMap": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFinCLM": {
+    "DeRhamCohomology.VectorBundle.Alternating.instAddCommMonoidContinuousAlternatingMap": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFin_smul": {
+    "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousAlternatingMap": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFin_add": {
+    "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousAlternatingMap.isLinear": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFin": {
+    "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousAlternatingMap_apply": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.toAlternatingMap_uncurryFin": {
+    "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousAlternatingMap_symm_apply": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.add_wedge": {
+    "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.baseSet_continuousAlternatingMap": {
       "visible": true
     },
-    "DeRhamCohomology.Alternating.Basic.ContinuousLinearMap.compContinuousAlternatingMap₂": {
+    "DeRhamCohomology.VectorBundle.Alternating.instTopologicalSpaceContinuousAlternatingMap": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.wedge_product": {
+    "DeRhamCohomology.VectorBundle.Alternating.Bundle.continuousAlternatingMap.vectorPrebundle": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.wedge_product_def": {
+    "DeRhamCohomology.VectorBundle.Alternating.instModuleContinuousAlternatingMap": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.wedge_product_mul": {
+    "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousAlternatingMap_symm_apply'": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.wedge_product_lsmul": {
+    "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousAlternatingMapCoordChange": {
       "visible": true
     },
-    "DeRhamCohomology.Alternating.Basic.ContinuousLinearMap.compContinuousAlternatingMap₂_apply": {
+    "DeRhamCohomology.VectorBundle.Alternating.LinearIsometry.compLeft": {
       "visible": true
     },
-    "DeRhamCohomology.Alternating.Basic.ContinuousLinearMap.compContinuousAlternatingMap₂_mul_apply": {
+    "DeRhamCohomology.VectorBundle.Alternating.ContinuousMultilinearMap.compContinuousLinearMapL_diag_continuous": {
       "visible": true
     },
-    "DeRhamCohomology.Alternating.Basic.ContinuousLinearMap.compContinuousAlternatingMap₂_lsmul_apply": {
+    "DeRhamCohomology.VectorBundle.Alternating.ContinuousAlternatingMap.compContinuousLinearMapL_continuous": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFinAdd": {
+    "DeRhamCohomology.Manifold.VectorBundle.Alternating.contMDiffOn_continuousAlternatingMapCoordChange": {
       "visible": true
     },
-    "DeRhamCohomology.Alternating.Basic.ContinuousAlternatingMap.domDomCongr": {
+    "DeRhamCohomology.VectorBundle.Alternating.Bundle.continuousAlternatingMap.topologicalSpace_totalSpace": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum": {
+    "DeRhamCohomology.VectorBundle.Alternating.Bundle.continuousAlternatingMap.fiberBundle": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum_apply": {
+    "DeRhamCohomology.VectorBundle.Alternating.Bundle.continuousAlternatingMap.vectorBundle": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum.summand_eq_zero_of_smul_invariant": {
+    "DeRhamCohomology.Manifold.VectorBundle.Alternating.Bundle.continuousAlternatingMap.vectorPrebundle.isContMDiff": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum.summand_add_swap_smul_eq_zero": {
+    "DeRhamCohomology.Manifold.VectorBundle.Alternating.Bundle.continuousAlternatingMap.contMDiffVectorBundle": {
       "visible": true
     },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum.summand": {
+    "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousOn_continuousAlternatingMapCoordChange": {
       "visible": true
     },
-    "DeRhamCohomology.Alternating.Basic.ContinuousAlternatingMap.domDomCongr_apply": {
+    "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousAlternatingMapCoordChange_apply": {
       "visible": true
     },
-    "DeRhamCohomology.Alternating.Basic.ContinuousAlternatingMap.domDomCongr_refl": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum.summand_mk": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum.summand_mk''": {
-      "visible": true
-    },
-    "DeRhamCohomology.Multilinear.Basic.ContinuousMultilinearMap.flipMultilinear": {
-      "visible": true
-    },
-    "DeRhamCohomology.Alternating.Basic.ContinuousMultilinearMap.flipAlternating": {
-      "visible": true
-    },
-    "DeRhamCohomology.Alternating.Basic.ContinuousAlternatingMap.flipAlternating": {
-      "visible": true
-    },
-    "DeRhamCohomology.Multilinear.Basic.ContinuousMultilinearMap.flipMultilinear_apply": {
-      "visible": true
-    },
-    "DeRhamCohomology.Alternating.Basic.ContinuousMultilinearMap.flipAlternating_apply": {
-      "visible": true
-    },
-    "DeRhamCohomology.Alternating.Basic.ContinuousAlternatingMap.flipAlternating_apply": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.curryFin_apply": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.curryFin": {
-      "visible": true
-    },
-    "DeRhamCohomology.MultilinearMap.Fin.MultilinearMap.mkDec": {
-      "visible": true
-    },
-    "DeRhamCohomology.MultilinearMap.Fin.MultilinearMap.uncurryNth": {
-      "visible": true
-    },
-    "DeRhamCohomology.MultilinearMap.Fin.MultilinearMap.mkDec_apply": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.curryFin_smul": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.curryFin_add": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.FDeriv.ContinuousAlternatingMap.fderivWithin_apply": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.FDeriv.ContinuousAlternatingMap.fderiv_apply": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.smul_wedge": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFinCLM_apply": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFin_apply": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.finSumCongr": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.sumCommPerm": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.finAddFlip_equiv": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.sumCommPerm_spec": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.sumCongrPerm": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.finAddCongr": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.finAddCongr_finAddCongr": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.finAddCongr_symm_finAddCongr_symm": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.addCongrPerm": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.finAddCongr_equiv": {
-      "visible": true
-    },
-    "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.sumCongrPerm_spec": {
+    "DeRhamCohomology.Manifold.VectorBundle.Alternating.ContinuousAlternatingMap.compContinuousLinearMapCLM_contMDiff": {
       "visible": true
     }
   },
   "edges": {},
   "canvas": {
     "positions": {
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.norm_uncurryFin_le": {
-        "x": -2.0941400760261106,
-        "y": 1.0132885156146478,
-        "z": -3.314274558718907
+      "DeRhamCohomology.VectorBundle.Alternating.Bundle.continuousAlternatingMap": {
+        "x": 2.2726954183883303,
+        "y": -2.3663662057288604,
+        "z": -7.619811890141413
       },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFinCLM": {
-        "x": 4.378697617838247,
-        "y": -1.2394986120739966,
-        "z": 4.221571290945214
+      "DeRhamCohomology.VectorBundle.Alternating.instAddCommMonoidContinuousAlternatingMap": {
+        "x": 6.101732794157173,
+        "y": -1.6044584798155834,
+        "z": 2.7237855210216306
       },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFin_smul": {
-        "x": 6.417638345093297,
-        "y": 2.7974602719326027,
-        "z": 10.472861914906524
+      "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousAlternatingMap": {
+        "x": -3.4073751857387022,
+        "y": 0.5889726580620285,
+        "z": -0.6045464895162387
       },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFin_add": {
-        "x": -3.282900214480054,
-        "y": 4.415678532702631,
-        "z": 9.791792257008321
+      "DeRhamCohomology.VectorBundle.Alternating.instTopologicalSpaceContinuousAlternatingMap": {
+        "x": 4.112077232065772,
+        "y": -0.09959191976543258,
+        "z": 4.7337365084832435
       },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFin": {
-        "x": 16.760831192179495,
-        "y": -6.535328931059437,
-        "z": 3.1458460994404933
+      "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousAlternatingMap_symm_apply": {
+        "x": -6.861049113835977,
+        "y": 1.6584757982484262,
+        "z": 2.7207712288387604
       },
-      "DeRhamCohomology.ContinuousAlternatingMap.FDeriv.ContinuousAlternatingMap.fderiv_apply": {
-        "x": 6.842254138878732,
-        "y": -5.5916439434113485,
-        "z": 18.53010376457415
+      "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousAlternatingMap_apply": {
+        "x": -5.887519630329717,
+        "y": -2.395341695709271,
+        "z": 2.2045078738823642
       },
-      "DeRhamCohomology.ContinuousAlternatingMap.FDeriv.ContinuousAlternatingMap.fderivWithin_apply": {
-        "x": -1.941490617668583,
-        "y": 9.854452990821272,
-        "z": 18.702243924986888
+      "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousAlternatingMap.isLinear": {
+        "x": 3.72577886705875,
+        "y": 10.007387791182179,
+        "z": 0.7763571123090656
       },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.wedge_product_mul": {
-        "x": -10.448676569381705,
-        "y": -14.411600635351313,
-        "z": 0.9975222108126623
+      "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.baseSet_continuousAlternatingMap": {
+        "x": -8.547981472210497,
+        "y": -0.4461995736360189,
+        "z": 0.15603029757218545
       },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.wedge_product_lsmul": {
-        "x": -3.2185563872996545,
-        "y": -9.140543120914911,
-        "z": -0.8520809204713374
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.wedge_product_def": {
-        "x": -13.263758158970685,
-        "y": -7.225578257922691,
-        "z": -0.1556889694103899
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.wedge_product": {
-        "x": -4.652351252635822,
-        "y": -15.537506224330727,
-        "z": -0.4720419835412849
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.sumCongrPerm_spec": {
-        "x": -3.010616912998782,
-        "y": 1.0923189734479246,
-        "z": 17.24405712119247
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.sumCongrPerm": {
-        "x": -3.663158652996186,
-        "y": -3.34855917109287,
-        "z": 18.102194827887008
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.sumCommPerm_spec": {
-        "x": 2.7263069216725184,
-        "y": 0.4445316890341397,
-        "z": 16.33584347862454
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.sumCommPerm": {
-        "x": -9.819388797623782,
-        "y": 10.2439597169536,
-        "z": 15.203156175160458
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.smul_wedge": {
-        "x": -0.6954171992694276,
-        "y": -11.683319555812364,
-        "z": 13.12439424128508
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.finSumCongr": {
-        "x": 10.721573411777385,
-        "y": 5.3473825223848275,
-        "z": 19.705950891544962
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.finAddFlip_equiv": {
-        "x": -11.726446964930098,
-        "y": 3.2466999842493216,
-        "z": 17.963422165659118
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.finAddCongr_symm_finAddCongr_symm": {
-        "x": 15.817799051050514,
-        "y": -4.550619991602004,
-        "z": 12.997379608091451
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.finAddCongr_finAddCongr": {
-        "x": 11.541571934325992,
-        "y": 10.627762927234127,
-        "z": 13.762917269208899
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.finAddCongr_equiv": {
-        "x": -10.945607190314877,
-        "y": -8.928411333438287,
-        "z": 17.187776425079477
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.finAddCongr": {
-        "x": 21.736775690150015,
-        "y": 0.8724505192649495,
-        "z": 16.984962613914355
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.add_wedge": {
-        "x": -13.23504349114297,
-        "y": 7.142713391182768,
-        "z": 8.524607664022316
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Wedge.ContinuousAlternatingMap.addCongrPerm": {
-        "x": 33.227650210152134,
-        "y": -12.05122075008787,
-        "z": 20.019152303227113
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum_apply": {
-        "x": -0.4598434203797562,
-        "y": 12.46789104624301,
-        "z": 6.702330972663574
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum.summand_mk''": {
-        "x": -1.9807588736133883,
-        "y": 6.490424635975876,
-        "z": -0.14203842875633665
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum.summand_mk": {
-        "x": 14.32475673302393,
-        "y": 4.491808481322948,
-        "z": -0.6937603396206696
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum.summand_eq_zero_of_smul_invariant": {
-        "x": -8.438337186484391,
-        "y": 15.696599174702502,
-        "z": 4.822338901732875
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum.summand_add_swap_smul_eq_zero": {
-        "x": -9.678725841392836,
-        "y": -3.0585058157530014,
-        "z": 5.076950255450426
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum.summand": {
-        "x": 5.6773544894561985,
-        "y": 14.029733774882015,
-        "z": -12.45429838268792
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurrySum": {
-        "x": -9.629232286795844,
-        "y": 6.5188871004300255,
-        "z": -2.0900738376997525
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFin_apply": {
-        "x": 8.412363674513804,
-        "y": -11.810948694031572,
-        "z": 4.09782862010517
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFinCLM_apply": {
-        "x": 3.9388354893376,
-        "y": 16.427316576411815,
-        "z": 2.4869814599547477
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.uncurryFinAdd": {
-        "x": -13.337040801234453,
-        "y": -7.92260735365024,
-        "z": -7.6560505114441035
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.toAlternatingMap_uncurryFin": {
-        "x": 31.48415990253272,
-        "y": -7.5242727350720235,
-        "z": -1.0907816159382666
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.curryFin_smul": {
-        "x": -9.852178108412877,
-        "y": 10.781826556658887,
-        "z": 1.2298713118938671
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.curryFin_apply": {
-        "x": -18.137362747399646,
-        "y": -12.039591772376564,
-        "z": -4.461015137213618
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.curryFin_add": {
-        "x": 11.197415574874803,
-        "y": 10.00762370611573,
-        "z": 1.7257383939732687
-      },
-      "DeRhamCohomology.ContinuousAlternatingMap.Curry.ContinuousAlternatingMap.curryFin": {
-        "x": -31.119338630001927,
-        "y": -10.807902450563756,
-        "z": -11.201836473389417
-      },
-      "DeRhamCohomology.MultilinearMap.Fin.MultilinearMap.uncurryNth": {
-        "x": 0.004274345684126503,
-        "y": -22.103671676943012,
-        "z": -10.04355245677348
-      },
-      "DeRhamCohomology.MultilinearMap.Fin.MultilinearMap.mkDec_apply": {
-        "x": -2.7755624355453064,
-        "y": 12.931201017567389,
-        "z": -4.141768293456826
-      },
-      "DeRhamCohomology.MultilinearMap.Fin.MultilinearMap.mkDec": {
-        "x": -9.629383003880992,
-        "y": -32.2654414814852,
-        "z": -18.251304888236408
-      },
-      "DeRhamCohomology.Multilinear.Basic.ContinuousMultilinearMap.flipMultilinear_apply": {
-        "x": 3.3436249456009586,
-        "y": 13.746534513042135,
-        "z": -10.379754966919716
-      },
-      "DeRhamCohomology.Multilinear.Basic.ContinuousMultilinearMap.flipMultilinear": {
-        "x": -2.1175067900714533,
-        "y": 20.95975888700592,
-        "z": -18.330061972525044
-      },
-      "DeRhamCohomology.Alternating.Basic.ContinuousMultilinearMap.flipAlternating_apply": {
-        "x": 15.929814405348715,
-        "y": 11.119983504751042,
-        "z": -13.644708308526724
-      },
-      "DeRhamCohomology.Alternating.Basic.ContinuousMultilinearMap.flipAlternating": {
-        "x": 19.580534480108412,
-        "y": 23.046239911843468,
-        "z": -19.55932316840733
-      },
-      "DeRhamCohomology.Alternating.Basic.ContinuousLinearMap.compContinuousAlternatingMap₂_mul_apply": {
-        "x": -8.788846120825914,
-        "y": -8.137165330656089,
-        "z": -11.394780161791392
-      },
-      "DeRhamCohomology.Alternating.Basic.ContinuousLinearMap.compContinuousAlternatingMap₂_lsmul_apply": {
-        "x": 5.576472062827591,
-        "y": -9.57468459598789,
-        "z": -11.686333629363254
-      },
-      "DeRhamCohomology.Alternating.Basic.ContinuousLinearMap.compContinuousAlternatingMap₂_apply": {
-        "x": -5.636011057101884,
-        "y": -2.3224558176519303,
-        "z": -12.232196658362703
-      },
-      "DeRhamCohomology.Alternating.Basic.ContinuousLinearMap.compContinuousAlternatingMap₂": {
-        "x": -5.980615414300358,
-        "y": -12.94113254371984,
-        "z": -8.704897814989298
-      },
-      "DeRhamCohomology.Alternating.Basic.ContinuousAlternatingMap.flipAlternating_apply": {
-        "x": 1.8420499923916835,
-        "y": 7.936052714654211,
-        "z": -18.95972644782402
-      },
-      "DeRhamCohomology.Alternating.Basic.ContinuousAlternatingMap.flipAlternating": {
-        "x": -0.1858020995913417,
-        "y": 11.914523853820528,
-        "z": -28.06562485458337
-      },
-      "DeRhamCohomology.Alternating.Basic.ContinuousAlternatingMap.domDomCongr_refl": {
-        "x": -3.2878158705810567,
-        "y": -6.5504180335275155,
-        "z": -21.407260785432705
-      },
-      "DeRhamCohomology.Alternating.Basic.ContinuousAlternatingMap.domDomCongr_apply": {
-        "x": -6.716994991908628,
-        "y": -0.38329184699919694,
-        "z": -21.506781867755144
-      },
-      "DeRhamCohomology.Alternating.Basic.ContinuousAlternatingMap.domDomCongr": {
-        "x": -11.733846443558084,
-        "y": -7.9791848147346665,
-        "z": -26.267778729505977
+      "DeRhamCohomology.VectorBundle.Alternating.Bundle.continuousAlternatingMap.vectorPrebundle": {
+        "x": 8.491641090444862,
+        "y": -5.342878372837468,
+        "z": -5.090830162449598
       }
     },
     "viewport": {
       "camera_position": [
-        -11.248675188672943,
-        -17.892703765331984,
-        20.410896672726995
+        29.21187775780681,
+        -5.660657561555983,
+        33.29111039335462
       ],
       "camera_target": [
-        -5.980615414300358,
-        -12.94113254371984,
-        -8.704897814989298
+        -12.999509461506989,
+        -0.32825128879170684,
+        -8.835169485703263
       ],
       "zoom": 1.0,
-      "selected_node_id": "DeRhamCohomology.Alternating.Basic.ContinuousLinearMap.compContinuousAlternatingMap₂",
+      "selected_node_id": "DeRhamCohomology.VectorBundle.Alternating.Pretrivialization.continuousAlternatingMap_symm_apply",
       "selected_edge_id": null,
       "filter_options": {
         "hideTechnical": false,
