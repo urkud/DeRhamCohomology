@@ -10,16 +10,8 @@ autoImplicit = false
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "master"
+rev = "b3c38642e52a78f11043e0417eea4501a8907a41"
 
-[[require]]
-name = "checkdecls"
-git = "https://github.com/PatrickMassot/checkdecls.git"
-
-[[require]]
-name = "«doc-gen4»"
-git = "https://github.com/leanprover/doc-gen4"
-rev = "main"
 
 [[lean_lib]]
 name = "DeRhamCohomology"
