@@ -2,6 +2,8 @@ import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import DeRhamCohomology.ContinuousAlternatingMap.Curry
 import DeRhamCohomology.ContinuousAlternatingMap.FDeriv
 import DeRhamCohomology.ContinuousAlternatingMap.Wedge
+import DeRhamCohomology.ContinuousAlternatingMap.WedgeFDeriv
+import DeRhamCohomology.ContinuousAlternatingMap.WedgeAssoc
 import DeRhamCohomology.Equiv.Fin
 
 noncomputable section
@@ -136,7 +138,7 @@ theorem ederivWithin_ederivWithin_apply (ω : Ω^n⟮E, F⟯) {s : Set E} {t : S
     have : DifferentiableWithinAt ℝ (fderivWithin ℝ ω s) s x := (h.fderivWithin_right hs le_rfl hx).differentiableWithinAt le_rfl
     exact (uncurryFinCLM.hasFDerivWithinAt.comp x this.hasFDerivWithinAt hst).fderivWithin (hs.uniqueDiffWithinAt hx)
   _ = 0 :=
-    uncurryFin_uncurryFinCLM_comp_of_symmetric <| h.isSymmSndFDerivWithinAt le_rfl hs hxx hx
+    uncurryFin_uncurryFinCLM_comp_of_symmetric <| h.isSymmSndFDerivWithinAt (by simp) hs hxx hx
 
 theorem ederivWithin_ederivWithin (ω : Ω^n⟮E, F⟯) {s : Set E} {t : Set (E →L[ℝ] E [⋀^Fin n]→L[ℝ] F)}
     (hst : MapsTo (fderivWithin ℝ ω s) s t) (h : ContDiffOn ℝ 2 ω s) (hs : UniqueDiffOn ℝ s) :
@@ -170,14 +172,12 @@ theorem ederiv_apply (ω : Ω^n⟮E, F⟯) {x : E} (hx : DifferentiableAt ℝ ω
     ContinuousAlternatingMap.fderiv_apply hx]
 
 theorem ederiv_ederiv_apply (ω : Ω^n⟮E, F⟯) {x} (h : ContDiffAt ℝ 2 ω x) :
-    ederiv (ederiv ω) x = 0 := calc
-  ederiv (ederiv ω) x = uncurryFin (fderiv ℝ (fun y ↦ uncurryFin (fderiv ℝ ω y)) x) := rfl
-  _ = uncurryFin (uncurryFinCLM.comp <| fderiv ℝ (fderiv ℝ ω) x) := by
-    congr 1
-    have : DifferentiableAt ℝ (fderiv ℝ ω) x := (h.fderiv_right le_rfl).differentiableAt le_rfl
-    exact (uncurryFinCLM.hasFDerivAt.comp x this.hasFDerivAt).fderiv
-  _ = 0 :=
-    uncurryFin_uncurryFinCLM_comp_of_symmetric <| h.isSymmSndFDerivAt le_rfl
+    ederiv (ederiv ω) x = 0 := by
+  -- Reduce to the `ederivWithin` version on `univ`, which avoids having to pin down the
+  -- normed-space instances of the intermediate `E →L[ℝ] E [⋀^Fin n]→L[ℝ] F` by hand.
+  have key := ederivWithin_ederivWithin_apply ω (s := univ) (t := univ)
+    (by simp) (mem_univ x) (mapsTo_univ _ _) h.contDiffWithinAt uniqueDiffOn_univ
+  simpa only [ederivWithin_univ] using key
 
 theorem ederiv_ederiv (ω : Ω^n⟮E, F⟯) (h : ContDiff ℝ 2 ω) : ederiv (ederiv ω) = 0 :=
   funext fun _ ↦ ederiv_ederiv_apply ω h.contDiffAt
@@ -362,36 +362,39 @@ theorem pullback_wedge (f : G → E) (ω₁ : Ω^m⟮E, F⟯) (ω₂ : Ω^n⟮E,
   simp only [Function.comp_apply, smul_left_cancel_iff]
   rfl
 
-/- The graded Leibniz rule for the exterior derivative of the wedge product -/
-theorem ederiv_wedge (ω : Ω^m⟮E, F⟯) (τ : Ω^n⟮E, F'⟯) (f : F →L[ℝ] F' →L[ℝ] F'') :
+/- The graded Leibniz rule for the exterior derivative of the wedge product.
+
+Note: the bare statement is false without differentiability assumptions (if `ω` is not
+differentiable at a point then `fderiv ℝ ω` is `0` there while `fderiv ℝ (ω ∧ τ)` need not be), so
+we add the (necessary) hypotheses `Differentiable ℝ ω` and `Differentiable ℝ τ`. -/
+theorem ederiv_wedge (ω : Ω^m⟮E, F⟯) (τ : Ω^n⟮E, F'⟯) (f : F →L[ℝ] F' →L[ℝ] F'')
+    (hω : Differentiable ℝ ω) (hτ : Differentiable ℝ τ) :
     ederiv (ω ∧[f] τ) = (domDomCongr finAddFlipAssoc (ederiv ω ∧[f] τ))
       + ((-1 : ℝ)^m) • ((ω ∧[f] ederiv τ)) := by
-  ext x y
-  rw[Pi.add_apply]
-  erw[ContinuousAlternatingMap.add_apply] -- FIXME
-  simp
-  rw[domDomCongr_apply, wedge_product_def, ContinuousAlternatingMap.wedge_product_def, uncurryFinAdd,
-    ContinuousAlternatingMap.domDomCongr_apply, uncurrySum_apply, wedge_product_def,
-    ContinuousAlternatingMap.wedge_product_def, uncurryFinAdd, ContinuousAlternatingMap.domDomCongr_apply,
-    uncurrySum_apply, ContinuousMultilinearMap.sum_apply, ContinuousMultilinearMap.sum_apply,
-    ederiv, uncurryFin_apply]
-  sorry
+  funext x
+  have key : fderiv ℝ (ω ∧[f] τ) x =
+      (ContinuousAlternatingMap.wedgeCLM (M := E) (m := m) (n := n) f).precompR E (ω x)
+          (fderiv ℝ τ x)
+        + (ContinuousAlternatingMap.wedgeCLM (M := E) (m := m) (n := n) f).precompL E (fderiv ℝ ω x)
+          (τ x) :=
+    ContinuousAlternatingMap.fderiv_wedge f (hω x) (hτ x)
+  show ContinuousAlternatingMap.uncurryFin (fderiv ℝ (ω ∧[f] τ) x) = _
+  rw [key, ContinuousAlternatingMap.uncurryFin_add,
+    ContinuousAlternatingMap.uncurryFin_precompR_wedge,
+    ContinuousAlternatingMap.uncurryFin_precompL_wedge, Pi.add_apply, Pi.smul_apply]
+  exact add_comm _ _
 
-/- The graded Leibniz rule for the interior product of the wedge product -/
+/- The graded Leibniz rule for the interior product of the wedge product.
+
+Note: this is the antiderivation rule `ι_v (ω ∧ τ) = (ι_v ω) ∧ τ + (-1)^{deg ω} ω ∧ (ι_v τ)`.
+Since `deg ω = m + 1`, the sign is `(-1)^(m+1)` (the value-preserving `finAddFlipAssoc`
+relabellings carry no sign). -/
 theorem iprod_wedge (ω : Ω^m + 1⟮E, F⟯) (τ : Ω^n + 1⟮E, F'⟯) (f : F →L[ℝ] F' →L[ℝ] F'') (v : E → E) :
     iprod (domDomCongr finAddFlipAssoc (ω ∧[f] τ)) v = ((iprod ω v) ∧[f] τ)
-      + (-1)^m • (domDomCongr finAddFlipAssoc (ω ∧[f] (iprod τ v))) := by
-  ext e x
-  rw[_root_.add_apply]
-  erw[ContinuousAlternatingMap.add_apply] -- FIXME
-  simp only [Nat.add_eq, Int.reduceNeg, Pi.smul_apply, coe_smul]
-  rw[wedge_product_def, domDomCongr_apply, wedge_product_def, ContinuousAlternatingMap.wedge_product_def,
-    uncurryFinAdd, ContinuousAlternatingMap.domDomCongr_apply, uncurrySum_apply, ContinuousMultilinearMap.sum_apply,
-    ContinuousAlternatingMap.wedge_product_def, uncurryFinAdd, ContinuousAlternatingMap.domDomCongr_apply,
-    uncurrySum_apply, ContinuousMultilinearMap.sum_apply, iprod_apply, curryFin_apply, domDomCongr_apply,
-    wedge_product_def, ContinuousAlternatingMap.wedge_product_def, uncurryFinAdd,
-    ContinuousAlternatingMap.domDomCongr_apply, uncurrySum_apply, ContinuousMultilinearMap.sum_apply]
-  sorry
+      + ((-1 : ℝ))^(m + 1) • (domDomCongr finAddFlipAssoc (ω ∧[f] (iprod τ v))) := by
+  funext e
+  rw [Pi.add_apply, Pi.smul_apply]
+  exact ContinuousAlternatingMap.curryFin_wedge (ω e) (τ e) f (v e)
 
 /- Exterior derivative commutes with pullback -/
 theorem pullback_ederiv (f : E → F) (ω : Ω^n⟮F, G⟯) {x : E} (hf : ContDiffAt ℝ 2 f x)
