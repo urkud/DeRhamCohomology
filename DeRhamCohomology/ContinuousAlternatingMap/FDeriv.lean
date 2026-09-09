@@ -1,4 +1,4 @@
-import Mathlib.Analysis.NormedSpace.Alternating.Basic
+import Mathlib.Analysis.Normed.Module.Alternating.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 

@@ -3,8 +3,10 @@ Copyright (c) 2024 Yury Kudryashov. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov
 -/
-import Mathlib.Analysis.NormedSpace.Alternating.Basic
-import Mathlib.Analysis.NormedSpace.Multilinear.Curry
+import Mathlib.Analysis.Normed.Module.Alternating.Basic
+import Mathlib.Analysis.Normed.Module.Alternating.Curry
+import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
+import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 import Mathlib.LinearAlgebra.Alternating.DomCoprod
 import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 import DeRhamCohomology.Alternating.Basic
@@ -23,71 +25,52 @@ variable {𝕜 E F ι ι' : Type*} [NontriviallyNormedField 𝕜]
   [Fintype ι] [Fintype ι']
   {m n : ℕ}
 
+/-- Given a continuous map which is linear in the first argument and alternating in the other `n`
+arguments, build a continuous alternating map in `n + 1` arguments.
+
+This is `ContinuousAlternatingMap.alternatizeUncurryFin` from Mathlib. -/
 def uncurryFin (f : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) : E [⋀^Fin (n + 1)]→L[𝕜] F :=
-  AlternatingMap.mkContinuous (.uncurryFin <| toAlternatingMapLinear ∘ₗ f)
-    ((n + 1) * ‖f‖) fun v ↦ calc
-      _ = ‖∑ k, (-1) ^ k.val • f (v k) (k.removeNth v)‖ := by
-        simp [AlternatingMap.uncurryFin_apply]
-      _ ≤ ∑ k, ‖f‖ * ‖v k‖ * ∏ j, ‖v (k.succAbove j)‖ := by
-        refine norm_sum_le_of_le _ fun k _ ↦ ?_
-        rw [norm_isUnit_zsmul _ (.pow _ isUnit_one.neg)]
-        exact (f (v k)).le_of_opNorm_le (f.le_opNorm _) _
-      _ = _ := by
-        simp [mul_assoc, ← Fin.prod_univ_succAbove (‖v ·‖)]
+  alternatizeUncurryFin f
 
 lemma toAlternatingMap_uncurryFin (f : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) :
-    (uncurryFin f).toAlternatingMap = .uncurryFin (toAlternatingMapLinear ∘ₗ f) :=
-  rfl
+    (uncurryFin f).toAlternatingMap =
+      .alternatizeUncurryFin (toAlternatingMapLinear ∘ₗ (f : E →ₗ[𝕜] E [⋀^Fin n]→L[𝕜] F)) :=
+  toAlternatingMap_alternatizeUncurryFin f
 
 theorem norm_uncurryFin_le (f : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) :
     ‖uncurryFin f‖ ≤ (n + 1) * ‖f‖ :=
-  AlternatingMap.mkContinuous_norm_le _ (by positivity) _
+  norm_alternatizeUncurryFin_le f
 
 theorem uncurryFin_apply (f : E →L[𝕜] (E [⋀^Fin n]→L[𝕜] F)) (v : Fin (n + 1) → E) :
     uncurryFin f v = ∑ k, (-1) ^ k.val • f (v k) (k.removeNth v) :=
-  AlternatingMap.uncurryFin_apply ..
+  alternatizeUncurryFin_apply f v
 
 theorem uncurryFin_add (f g : E →L[𝕜] (E [⋀^Fin n]→L[𝕜] F)) :
-    uncurryFin (f + g) = uncurryFin f + uncurryFin g := by
-  ext v
-  simp [uncurryFin_apply, Finset.sum_add_distrib]
+    uncurryFin (f + g) = uncurryFin f + uncurryFin g :=
+  alternatizeUncurryFin_add f g
 
 theorem uncurryFin_smul {M : Type*} [Monoid M] [DistribMulAction M F] [ContinuousConstSMul M F]
     [SMulCommClass 𝕜 M F] (c : M) (f : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) :
-    uncurryFin (c • f) = c • uncurryFin f := by
-  ext v
-  simp [uncurryFin_apply, smul_comm _ c, Finset.smul_sum]
+    uncurryFin (c • f) = c • uncurryFin f :=
+  alternatizeUncurryFin_smul c f
 
-@[simps! apply]
 def uncurryFinCLM :
     (E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) →L[𝕜] E [⋀^Fin (n + 1)]→L[𝕜] F :=
-  LinearMap.mkContinuous
-    { toFun := uncurryFin (𝕜 := 𝕜) (E := E) (F := F) (n := n)
-      map_add' := by exact uncurryFin_add -- TODO: why does it fail without `by exact`?
-      map_smul' := by exact uncurryFin_smul }
-    (n + 1) norm_uncurryFin_le
+  alternatizeUncurryFinCLM 𝕜 E F
+
+@[simp]
+theorem uncurryFinCLM_apply (f : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F) :
+    uncurryFinCLM f = uncurryFin f :=
+  rfl
 
 theorem uncurryFin_uncurryFinCLM_comp_of_symmetric {f : E →L[𝕜] E →L[𝕜] E [⋀^Fin n]→L[𝕜] F}
     (hf : ∀ x y, f x y = f y x) :
     uncurryFin (uncurryFinCLM.comp f) = 0 :=
-  toAlternatingMap_injective <| AlternatingMap.uncurryFin_uncurryFinLM_comp_of_symmetric
-    (f := .compr₂ f.toLinearMap₂ toAlternatingMapLinear) fun x y ↦ congr(toAlternatingMap $(hf x y))
+  alternatizeUncurryFin_alternatizeUncurryFinCLM_comp_of_symmetric hf
 
 /- Interior product -/
 def curryFin (f : E [⋀^Fin (n + 1)]→L[𝕜] F) : E →L[𝕜] E [⋀^Fin n]→L[𝕜] F :=
-  LinearMap.mkContinuous
-    { toFun := fun x =>
-        { toContinuousMultilinearMap := f.1.curryLeft x
-          map_eq_zero_of_eq' := fun v i j hv hne ↦ by
-            apply f.map_eq_zero_of_eq (Fin.cons x v) (i := i.succ) (j := j.succ) <;> simpa }
-      map_add' := fun x y => by ext; simp
-      map_smul' := fun c x => by ext; simp }
-    ‖f‖ fun x => by
-      rw [LinearMap.coe_mk, AddHom.coe_mk, ← norm_toContinuousMultilinearMap]
-      dsimp
-      refine ContinuousLinearMap.le_of_opNorm_le f.curryLeft ?_ x
-      apply le_of_eq
-      exact ContinuousMultilinearMap.curryLeft_norm f.toContinuousMultilinearMap
+  f.curryLeft
 
 theorem curryFin_apply (f : E [⋀^Fin (n + 1)]→L[𝕜] F) (x : E) (m : Fin n → E) :
     curryFin f x m = f (Fin.cons x m) :=
@@ -156,12 +139,15 @@ theorem uncurrySum.summand_add_swap_smul_eq_zero (f : E [⋀^ι]→L[𝕜] E [�
   dsimp only [Quotient.liftOn'_mk'', Quotient.map'_mk'', MulAction.Quotient.smul_mk,
     uncurrySum.summand]
   rw [smul_eq_mul, Equiv.Perm.sign_mul, Equiv.Perm.sign_swap hij]
-  simp only [one_mul, neg_mul, Function.comp_apply, Units.neg_smul, Equiv.Perm.coe_mul, Units.val_neg,
-    ContinuousMultilinearMap.smul_apply, ContinuousMultilinearMap.neg_apply, ContinuousMultilinearMap.domDomCongr_apply,
+  simp only [one_mul, neg_mul, Function.comp_apply, Units.neg_smul, Equiv.Perm.coe_mul,
+    _root_.smul_apply, _root_.neg_apply, ContinuousMultilinearMap.domDomCongr_apply,
     ContinuousMultilinearMap.uncurrySum_apply]
-  convert add_neg_cancel (G := F) _ using 6 <;>
-    · ext k
-      simp [Function.comp_apply, Function.comp_apply, Equiv.apply_swap_eq_self hv]
+  convert add_neg_cancel (G := F) _ using 6
+  · rfl
+  · funext k
+    simp [Function.comp_apply, Equiv.apply_swap_eq_self hv]
+  · funext k
+    simp [Equiv.apply_swap_eq_self hv]
 
 /-- Swapping elements in `σ` with equal values in `v` result in zero if the swap has no effect
 on the quotient. -/
@@ -169,38 +155,30 @@ theorem uncurrySum.summand_eq_zero_of_smul_invariant (f : E [⋀^ι]→L[𝕜] E
     (σ : Equiv.Perm.ModSumCongr ι ι') {v : ι ⊕ ι' → E}
     {i j : ι ⊕ ι'} (hv : v i = v j) (hij : i ≠ j) :
     Equiv.swap i j • σ = σ → uncurrySum.summand f σ v = 0 := by
-  refine Quotient.inductionOn' σ fun σ => ?_
-  dsimp only [Quotient.liftOn'_mk'', Quotient.map'_mk'', ContinuousMultilinearMap.smul_apply,
-    ContinuousMultilinearMap.domDomCongr_apply, ContinuousMultilinearMap.uncurrySum_apply, uncurrySum.summand]
+  induction σ using Quotient.inductionOn' with | _ σ
+  dsimp only [Quotient.liftOn'_mk'', Quotient.map'_mk'', _root_.smul_apply,
+    ContinuousMultilinearMap.domDomCongr_apply, ContinuousMultilinearMap.uncurrySum_apply,
+    uncurrySum.summand]
   intro hσ
-  cases' hi : σ⁻¹ i with val val <;> cases' hj : σ⁻¹ j with val_1 val_1 <;>
-    rw [Equiv.Perm.inv_eq_iff_eq] at hi hj <;> substs hi hj <;> revert val val_1
-  -- the term pairs with and cancels another term
-  case inl.inr =>
-    intro i' j' _ _ hσ
-    obtain ⟨⟨sl, sr⟩, hσ⟩ := QuotientGroup.leftRel_apply.mp (Quotient.exact' hσ)
-    replace hσ := Equiv.congr_fun hσ (Sum.inl i')
-    dsimp only at hσ
-    rw [smul_eq_mul, ← Equiv.mul_swap_eq_swap_mul, mul_inv_rev, Equiv.swap_inv, inv_mul_cancel_right] at hσ
-    simp at hσ
-  case inr.inl =>
-    intro i' j' _ _ hσ
-    obtain ⟨⟨sl, sr⟩, hσ⟩ := QuotientGroup.leftRel_apply.mp (Quotient.exact' hσ)
-    replace hσ := Equiv.congr_fun hσ (Sum.inr i')
-    dsimp only at hσ
-    rw [smul_eq_mul, ← Equiv.mul_swap_eq_swap_mul, mul_inv_rev, Equiv.swap_inv, inv_mul_cancel_right] at hσ
-    simp at hσ
-  -- the term does not pair but is zero
-  case inr.inr =>
-    intro i' j' hv hij _
-    convert smul_zero (M := ℤˣ) (A := F) _
-    exact ContinuousAlternatingMap.map_eq_zero_of_eq _ _ hv fun hij' => hij (hij' ▸ rfl)
+  obtain ⟨⟨sl, sr⟩, hσ⟩ := QuotientGroup.leftRel_apply.mp (Quotient.exact' hσ)
+  rcases hi : σ⁻¹ i with i' | i' <;> rcases hj : σ⁻¹ j with j' | j' <;>
+    rw [Equiv.Perm.inv_eq_iff_eq] at hi hj <;> subst hi hj
+  case inl.inr => simpa using Equiv.congr_fun hσ (Sum.inl i')
+  case inr.inl => simpa using Equiv.congr_fun hσ (Sum.inr i')
   case inl.inl =>
-    intro i' j' hv hij _
-    convert smul_zero (M := ℤˣ) (A := F) _
-    simp [ContinuousMultilinearMap.flipMultilinear]
-    exact ContinuousAlternatingMap.map_eq_zero_of_eq ((f.flipAlternating ((fun i ↦ v (σ i)) ∘ Sum.inr))) _ hv
-      fun hij' => hij (hij' ▸ rfl)
+    apply smul_eq_zero_of_right
+    simp only [ContinuousMultilinearMap.domDomCongr_toMultilinearMap, MultilinearMap.domDomCongr_apply,
+    ContinuousMultilinearMap.coe_coe, ContinuousMultilinearMap.uncurrySum_apply]
+    have key : (f.flipAlternating ((fun i => v (σ i)) ∘ Sum.inr)) ((fun i => v (σ i)) ∘ Sum.inl) = 0 :=
+      map_eq_zero_of_eq _ ((fun i => v (σ i)) ∘ Sum.inl) hv fun hij' => hij (by rw [hij'])
+    exact key
+  case inr.inr =>
+    apply smul_eq_zero_of_right
+    simp only [ContinuousMultilinearMap.domDomCongr_toMultilinearMap, MultilinearMap.domDomCongr_apply,
+    ContinuousMultilinearMap.coe_coe, ContinuousMultilinearMap.uncurrySum_apply]
+    have key : (f ((fun i => v (σ i)) ∘ Sum.inl)) ((fun i => v (σ i)) ∘ Sum.inr) = 0 :=
+      map_eq_zero_of_eq _ ((fun i => v (σ i)) ∘ Sum.inr) hv fun hij' => hij (by rw [hij'])
+    exact key
 
 def uncurrySum (f : E [⋀^ι]→L[𝕜] E [⋀^ι']→L[𝕜] F) : E [⋀^ι ⊕ ι']→L[𝕜] F :=
     { ∑ σ : Equiv.Perm.ModSumCongr ι ι', uncurrySum.summand f σ with

@@ -1,7 +1,10 @@
+import Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import DeRhamCohomology.ContinuousAlternatingMap.Curry
 import DeRhamCohomology.ContinuousAlternatingMap.FDeriv
 import DeRhamCohomology.ContinuousAlternatingMap.Wedge
+import DeRhamCohomology.ContinuousAlternatingMap.WedgeFDeriv
+import DeRhamCohomology.ContinuousAlternatingMap.WedgeAssoc
 import DeRhamCohomology.Equiv.Fin
 
 noncomputable section
@@ -23,25 +26,15 @@ variable {v : E}
 variable (ω τ : Ω^n⟮E, F⟯)
 variable (f : E → F)
 
-@[simp]
-theorem add_apply : (ω + τ) v = ω v + τ v :=
-  rfl
+namespace DifferentialForm
 
-@[simp]
-theorem sub_apply : (ω - τ) v = ω v - τ v :=
-  rfl
+@[simp] theorem add_apply : (ω + τ) v = ω v + τ v := rfl
+@[simp] theorem sub_apply : (ω - τ) v = ω v - τ v := rfl
+@[simp] theorem neg_apply : (-ω) v = -ω v := rfl
+@[simp] theorem smul_apply (ω : Ω^n⟮E, F⟯) (c : ℝ) : (c • ω) v = c • ω v := rfl
+@[simp] theorem zero_apply : (0 : Ω^n⟮E, F⟯) v = 0 := rfl
 
-@[simp]
-theorem neg_apply : (-ω) v = -ω v :=
-  rfl
-
-@[simp]
-theorem smul_apply (ω : Ω^n⟮E, F⟯) (c : ℝ) : (c • ω) v = c • ω v :=
-  rfl
-
-@[simp]
-theorem zero_apply : (0 : Ω^n⟮E, F⟯) v = 0 :=
-  rfl
+end DifferentialForm
 
 /- The natural equivalence between differential forms from `E` to `F`
 and maps from `E` to continuous 1-multilinear alternating maps from `E` to `F`. -/
@@ -73,11 +66,11 @@ theorem ederivWithin_univ (ω : Ω^n⟮E, F⟯) :
 theorem ederivWithin_add (ω₁ ω₂ : Ω^n⟮E, F⟯) (s : Set E) {x : E} (hsx : UniqueDiffWithinAt ℝ s x)
     (hω₁ : DifferentiableWithinAt ℝ ω₁ s x) (hω₂ : DifferentiableWithinAt ℝ ω₂ s x) :
     ederivWithin (ω₁ + ω₂) s x = ederivWithin ω₁ s x + ederivWithin ω₂ s x := by
-  simp [ederivWithin, fderivWithin_add' hsx hω₁ hω₂, uncurryFin_add]
+  simp [ederivWithin, fderivWithin_add hsx hω₁ hω₂, uncurryFin_add]
 
 theorem ederivWithin_smul (ω : Ω^n⟮E, F⟯) (c : ℝ) (s : Set E) {x : E} (hsx : UniqueDiffWithinAt ℝ s x)
     (hω : DifferentiableWithinAt ℝ ω s x): ederivWithin (c • ω) s x = c • ederivWithin ω s x := by
-  simp [ederivWithin, fderivWithin_const_smul' hsx hω, uncurryFin_smul]
+  simp [ederivWithin, fderivWithin_const_smul hsx hω, uncurryFin_smul]
 
 theorem ederivWithin_constOfIsEmpty (s : Set E) (x : E) (y : F) :
     ederivWithin (constOfIsEmpty y) s x = .uncurryFin (fderivWithin ℝ (constOfIsEmpty y) s x) :=
@@ -133,10 +126,10 @@ theorem ederivWithin_ederivWithin_apply (ω : Ω^n⟮E, F⟯) {s : Set E} {t : S
     uncurryFin (fderivWithin ℝ (fun y ↦ uncurryFin (fderivWithin ℝ ω s y)) s x) := rfl
   _ = uncurryFin (uncurryFinCLM.comp <| fderivWithin ℝ (fderivWithin ℝ ω s) s x) := by
     congr 1
-    have : DifferentiableWithinAt ℝ (fderivWithin ℝ ω s) s x := (h.fderivWithin_right hs le_rfl hx).differentiableWithinAt le_rfl
+    have : DifferentiableWithinAt ℝ (fderivWithin ℝ ω s) s x := (h.fderivWithin_right hs le_rfl hx).differentiableWithinAt one_ne_zero
     exact (uncurryFinCLM.hasFDerivWithinAt.comp x this.hasFDerivWithinAt hst).fderivWithin (hs.uniqueDiffWithinAt hx)
   _ = 0 :=
-    uncurryFin_uncurryFinCLM_comp_of_symmetric <| h.isSymmSndFDerivWithinAt le_rfl hs hxx hx
+    uncurryFin_uncurryFinCLM_comp_of_symmetric <| h.isSymmSndFDerivWithinAt (by simp) hs hxx hx
 
 theorem ederivWithin_ederivWithin (ω : Ω^n⟮E, F⟯) {s : Set E} {t : Set (E →L[ℝ] E [⋀^Fin n]→L[ℝ] F)}
     (hst : MapsTo (fderivWithin ℝ ω s) s t) (h : ContDiffOn ℝ 2 ω s) (hs : UniqueDiffOn ℝ s) :
@@ -145,11 +138,11 @@ theorem ederivWithin_ederivWithin (ω : Ω^n⟮E, F⟯) {s : Set E} {t : Set (E 
 
 theorem ederiv_add (ω₁ ω₂ : Ω^n⟮E, F⟯) {x : E} (hω₁ : DifferentiableAt ℝ ω₁ x)
     (hω₂ : DifferentiableAt ℝ ω₂ x) : ederiv (ω₁ + ω₂) x = ederiv ω₁ x + ederiv ω₂ x := by
-  simp [ederiv, fderiv_add' hω₁ hω₂, uncurryFin_add]
+  simp [ederiv, fderiv_add hω₁ hω₂, uncurryFin_add]
 
 theorem ederiv_smul (ω : Ω^n⟮E, F⟯) (c : ℝ) {x : E} (hω : DifferentiableAt ℝ ω x):
     ederiv (c • ω) x = c • ederiv ω x := by
-  simp [ederiv, fderiv_const_smul' hω, uncurryFin_smul]
+  simp [ederiv, fderiv_const_smul hω, uncurryFin_smul]
 
 theorem ederiv_constOfIsEmpty (x : E) (y : F) :
     ederiv (constOfIsEmpty y) x = .uncurryFin (fderiv ℝ (constOfIsEmpty y) x) :=
@@ -170,14 +163,12 @@ theorem ederiv_apply (ω : Ω^n⟮E, F⟯) {x : E} (hx : DifferentiableAt ℝ ω
     ContinuousAlternatingMap.fderiv_apply hx]
 
 theorem ederiv_ederiv_apply (ω : Ω^n⟮E, F⟯) {x} (h : ContDiffAt ℝ 2 ω x) :
-    ederiv (ederiv ω) x = 0 := calc
-  ederiv (ederiv ω) x = uncurryFin (fderiv ℝ (fun y ↦ uncurryFin (fderiv ℝ ω y)) x) := rfl
-  _ = uncurryFin (uncurryFinCLM.comp <| fderiv ℝ (fderiv ℝ ω) x) := by
-    congr 1
-    have : DifferentiableAt ℝ (fderiv ℝ ω) x := (h.fderiv_right le_rfl).differentiableAt le_rfl
-    exact (uncurryFinCLM.hasFDerivAt.comp x this.hasFDerivAt).fderiv
-  _ = 0 :=
-    uncurryFin_uncurryFinCLM_comp_of_symmetric <| h.isSymmSndFDerivAt le_rfl
+    ederiv (ederiv ω) x = 0 := by
+  -- Reduce to the `ederivWithin` version on `univ`, which avoids having to pin down the
+  -- normed-space instances of the intermediate `E →L[ℝ] E [⋀^Fin n]→L[ℝ] F` by hand.
+  have key := ederivWithin_ederivWithin_apply ω (s := univ) (t := univ)
+    (by simp) (mem_univ x) (mapsTo_univ _ _) h.contDiffWithinAt uniqueDiffOn_univ
+  simpa only [ederivWithin_univ] using key
 
 theorem ederiv_ederiv (ω : Ω^n⟮E, F⟯) (h : ContDiff ℝ 2 ω) : ederiv (ederiv ω) = 0 :=
   funext fun _ ↦ ederiv_ederiv_apply ω h.contDiffAt
@@ -295,33 +286,33 @@ theorem wedge_assoc (ω₁ : Ω^m⟮E, ℝ⟯) (ω₂ : Ω^n⟮E, ℝ⟯) (ω₃
 theorem add_wedge (ω₁ ω₂ : Ω^m⟮E, F⟯) (τ : Ω^n⟮E, F'⟯) (f : F →L[ℝ] F' →L[ℝ] F'') :
     ((ω₁ + ω₂) ∧[f] τ) = (ω₁ ∧[f] τ) + (ω₂ ∧[f] τ) := by
   ext1 x
-  rw[wedge_product_def, _root_.add_apply, _root_.add_apply, wedge_product_def, wedge_product_def]
+  rw[wedge_product_def, add_apply, add_apply, wedge_product_def, wedge_product_def]
   exact ContinuousAlternatingMap.add_wedge (ω₁ x) (ω₂ x) (τ x) f
 
 /- Right distributivity of wedge product -/
 theorem wedge_add (ω : Ω^m⟮E, F⟯) (τ₁ τ₂ : Ω^n⟮E, F'⟯) (f : F →L[ℝ] F' →L[ℝ] F'') :
     (ω ∧[f] (τ₁ + τ₂)) = (ω ∧[f] τ₁) + (ω ∧[f] τ₂) := by
   ext1 x
-  rw[wedge_product_def, _root_.add_apply, _root_.add_apply, wedge_product_def, wedge_product_def]
+  rw[wedge_product_def, add_apply, add_apply, wedge_product_def, wedge_product_def]
   exact ContinuousAlternatingMap.wedge_add (ω x) (τ₁ x) (τ₂ x) f
 
 theorem smul_wedge (ω : Ω^m⟮E, ℝ⟯) (τ : Ω^n⟮E, ℝ⟯) (c : ℝ) :
     c • (ω ∧ τ) = (c • ω) ∧ τ := by
   ext1 x
-  rw[_root_.smul_apply, wedge_product_mul, wedge_product_mul, _root_.smul_apply]
+  rw[smul_apply, wedge_product_mul, wedge_product_mul, smul_apply]
   exact ContinuousAlternatingMap.smul_wedge (ω x) (τ x) c
 
 theorem wedge_smul (ω : Ω^m⟮E, ℝ⟯) (τ : Ω^n⟮E, ℝ⟯) (c : ℝ) :
     c • (ω ∧ τ) = ω ∧ (c • τ) := by
   ext1 x
-  rw[_root_.smul_apply, wedge_product_mul, wedge_product_mul, _root_.smul_apply]
+  rw[smul_apply, wedge_product_mul, wedge_product_mul, smul_apply]
   exact ContinuousAlternatingMap.wedge_smul (ω x) (τ x) c
 
 /- Antisymmetry of multiplication wedge product -/
 theorem wedge_antisymm (ω : Ω^m⟮E, ℝ⟯) (τ : Ω^n⟮E, ℝ⟯) :
     (ω ∧ τ) = DifferentialForm.domDomCongr finAddCongr ((-1 : ℝ)^(m*n) • (τ ∧ ω)) := by
   ext x y
-  rw[wedge_product_mul, domDomCongr_apply, _root_.smul_apply,
+  rw[wedge_product_mul, domDomCongr_apply, smul_apply,
     wedge_product_mul, ← ContinuousAlternatingMap.domDomCongr_apply]
   let h := ContinuousAlternatingMap.wedge_antisymm (ω x) (τ x)
   exact congrFun (congrArg DFunLike.coe h) y
@@ -362,61 +353,73 @@ theorem pullback_wedge (f : G → E) (ω₁ : Ω^m⟮E, F⟯) (ω₂ : Ω^n⟮E,
   simp only [Function.comp_apply, smul_left_cancel_iff]
   rfl
 
-/- The graded Leibniz rule for the exterior derivative of the wedge product -/
-theorem ederiv_wedge (ω : Ω^m⟮E, F⟯) (τ : Ω^n⟮E, F'⟯) (f : F →L[ℝ] F' →L[ℝ] F'') :
+/- The graded Leibniz rule for the exterior derivative of the wedge product.
+
+Note: the bare statement is false without differentiability assumptions (if `ω` is not
+differentiable at a point then `fderiv ℝ ω` is `0` there while `fderiv ℝ (ω ∧ τ)` need not be), so
+we add the (necessary) hypotheses `Differentiable ℝ ω` and `Differentiable ℝ τ`. -/
+theorem ederiv_wedge (ω : Ω^m⟮E, F⟯) (τ : Ω^n⟮E, F'⟯) (f : F →L[ℝ] F' →L[ℝ] F'')
+    (hω : Differentiable ℝ ω) (hτ : Differentiable ℝ τ) :
     ederiv (ω ∧[f] τ) = (domDomCongr finAddFlipAssoc (ederiv ω ∧[f] τ))
       + ((-1 : ℝ)^m) • ((ω ∧[f] ederiv τ)) := by
-  ext x y
-  rw[Pi.add_apply]
-  erw[ContinuousAlternatingMap.add_apply] -- FIXME
-  simp
-  rw[domDomCongr_apply, wedge_product_def, ContinuousAlternatingMap.wedge_product_def, uncurryFinAdd,
-    ContinuousAlternatingMap.domDomCongr_apply, uncurrySum_apply, wedge_product_def,
-    ContinuousAlternatingMap.wedge_product_def, uncurryFinAdd, ContinuousAlternatingMap.domDomCongr_apply,
-    uncurrySum_apply, ContinuousMultilinearMap.sum_apply, ContinuousMultilinearMap.sum_apply,
-    ederiv, uncurryFin_apply]
-  sorry
+  funext x
+  have key : fderiv ℝ (ω ∧[f] τ) x =
+      (ContinuousAlternatingMap.wedgeCLM (M := E) (m := m) (n := n) f).precompR E (ω x)
+          (fderiv ℝ τ x)
+        + (ContinuousAlternatingMap.wedgeCLM (M := E) (m := m) (n := n) f).precompL E (fderiv ℝ ω x)
+          (τ x) :=
+    ContinuousAlternatingMap.fderiv_wedge f (hω x) (hτ x)
+  show ContinuousAlternatingMap.uncurryFin (fderiv ℝ (ω ∧[f] τ) x) = _
+  rw [key, ContinuousAlternatingMap.uncurryFin_add,
+    ContinuousAlternatingMap.uncurryFin_precompR_wedge,
+    ContinuousAlternatingMap.uncurryFin_precompL_wedge, Pi.add_apply, Pi.smul_apply]
+  exact add_comm _ _
 
-/- The graded Leibniz rule for the interior product of the wedge product -/
+/- The graded Leibniz rule for the interior product of the wedge product.
+
+Note: this is the antiderivation rule `ι_v (ω ∧ τ) = (ι_v ω) ∧ τ + (-1)^{deg ω} ω ∧ (ι_v τ)`.
+Since `deg ω = m + 1`, the sign is `(-1)^(m+1)` (the value-preserving `finAddFlipAssoc`
+relabellings carry no sign). -/
 theorem iprod_wedge (ω : Ω^m + 1⟮E, F⟯) (τ : Ω^n + 1⟮E, F'⟯) (f : F →L[ℝ] F' →L[ℝ] F'') (v : E → E) :
     iprod (domDomCongr finAddFlipAssoc (ω ∧[f] τ)) v = ((iprod ω v) ∧[f] τ)
-      + (-1)^m • (domDomCongr finAddFlipAssoc (ω ∧[f] (iprod τ v))) := by
-  ext e x
-  rw[_root_.add_apply]
-  erw[ContinuousAlternatingMap.add_apply] -- FIXME
-  simp only [Nat.add_eq, Int.reduceNeg, Pi.smul_apply, coe_smul]
-  rw[wedge_product_def, domDomCongr_apply, wedge_product_def, ContinuousAlternatingMap.wedge_product_def,
-    uncurryFinAdd, ContinuousAlternatingMap.domDomCongr_apply, uncurrySum_apply, ContinuousMultilinearMap.sum_apply,
-    ContinuousAlternatingMap.wedge_product_def, uncurryFinAdd, ContinuousAlternatingMap.domDomCongr_apply,
-    uncurrySum_apply, ContinuousMultilinearMap.sum_apply, iprod_apply, curryFin_apply, domDomCongr_apply,
-    wedge_product_def, ContinuousAlternatingMap.wedge_product_def, uncurryFinAdd,
-    ContinuousAlternatingMap.domDomCongr_apply, uncurrySum_apply, ContinuousMultilinearMap.sum_apply]
-  sorry
+      + ((-1 : ℝ))^(m + 1) • (domDomCongr finAddFlipAssoc (ω ∧[f] (iprod τ v))) := by
+  funext e
+  rw [Pi.add_apply, Pi.smul_apply]
+  exact ContinuousAlternatingMap.curryFin_wedge (ω e) (τ e) f (v e)
 
-/- Exterior derivative commutes with pullback -/
+/-- Pulling back an alternating map along `A` commutes with `uncurryFin`: this is the algebraic
+identity behind `pullback_ederiv`. -/
+theorem uncurryFin_compContinuousLinearMapCLM_comp (A : E →L[ℝ] F)
+    (u : F →L[ℝ] (F [⋀^Fin n]→L[ℝ] G)) :
+    ContinuousAlternatingMap.uncurryFin (compContinuousLinearMapCLM A ∘L (u ∘L A))
+      = (ContinuousAlternatingMap.uncurryFin u).compContinuousLinearMap A := by
+  ext v
+  have h : ∀ i : Fin (n + 1), (⇑A ∘ i.removeNth v) = i.removeNth (⇑A ∘ v) := fun _ ↦ rfl
+  simp [uncurryFin_apply, h]
+
+/- Exterior derivative commutes with pullback.
+
+The derivative of `x ↦ (ω (f x)).compContinuousLinearMap (fderiv ℝ f x)` has two terms.  The one
+coming from differentiating `ω ∘ f` gives the pullback of `ederiv ω`, while the one coming from
+differentiating `fderiv ℝ f` involves the second derivative of `f`, which is symmetric, so it
+disappears after alternatization. -/
 theorem pullback_ederiv (f : E → F) (ω : Ω^n⟮F, G⟯) {x : E} (hf : ContDiffAt ℝ 2 f x)
     (hω : DifferentiableAt ℝ ω (f x)) :
     pullback f (ederiv ω) x = ederiv (pullback f ω) x := by
-  ext v
-  rw[pullback, ederiv, ContinuousAlternatingMap.compContinuousLinearMap_apply,
-    uncurryFin_apply, ederiv, uncurryFin_apply]
-  apply Finset.sum_congr rfl
-  intro p q
-  refine Mathlib.Tactic.LinearCombination.smul_const_eq ?H.p ((-1) ^ (p : ℕ))
-  simp only [Function.comp_apply]
-  rw [← ContinuousLinearMap.comp_apply, ← fderiv_comp x hω (hf.differentiableAt (by simp))]
-  simp +unfoldPartialApp only [pullback]
-  rw[fderiv_apply, fderiv_apply]
-  simp only [Function.comp_apply, compContinuousLinearMap_apply]
-  refine DFunLike.congr ?H.p.h₁ rfl
-  have : p.removeNth (⇑(fderiv ℝ f x) ∘ v) = (fderiv ℝ f x) ∘ p.removeNth v :=
-    rfl
-  rw[this]
-  apply EventuallyEq.fderiv_eq
-  refine EventuallyEq.comp₂ (Eq.eventuallyEq rfl) DFunLike.coe ?h1
-  refine EventuallyEq.comp₂ ?h2 Function.comp (Eq.eventuallyEq rfl)
-  refine EventuallyEq.comp₂ (Eq.eventuallyEq rfl) (@DFunLike.coe (E →L[ℝ] F) E fun x ↦ F) ?h2.Hg
-  -- Differentiability conditions
-  · sorry
-  · sorry
-  · exact DifferentiableAt.comp x hω (hf.differentiableAt (by simp))
+  classical
+  have hfd : DifferentiableAt ℝ f x := hf.differentiableAt two_ne_zero
+  have hdf : DifferentiableAt ℝ (fderiv ℝ f) x :=
+    (hf.fderiv_right (m := 1) le_rfl).differentiableAt one_ne_zero
+  have h₁ : HasFDerivAt (fun y ↦ ω (f y)) ((fderiv ℝ ω (f x)).comp (fderiv ℝ f x)) x :=
+    hω.hasFDerivAt.comp x hfd.hasFDerivAt
+  have key := HasFDerivAt.continuousAlternatingMapCompContinuousLinearMap h₁ hdf.hasFDerivAt
+  have hsymm := hf.isSymmSndFDerivAt (by simp [minSmoothness_of_isRCLikeNormedField])
+  show (ederiv ω (f x)).compContinuousLinearMap (fderiv ℝ f x)
+      = ContinuousAlternatingMap.uncurryFin (fderiv ℝ (pullback f ω) x)
+  have hzero : ContinuousAlternatingMap.uncurryFin
+      (((ω (f x)).fderivCompContinuousLinearMap (fderiv ℝ f x)).comp
+        (fderiv ℝ (fderiv ℝ f) x)) = 0 :=
+    ContinuousAlternatingMap.alternatizeUncurryFin_fderivCompContinuousLinearMap_eq_zero _ _ hsymm
+  rw [show fderiv ℝ (pullback f ω) x = _ from key.fderiv, uncurryFin_add,
+    uncurryFin_compContinuousLinearMapCLM_comp, hzero, add_zero]
+  rfl
