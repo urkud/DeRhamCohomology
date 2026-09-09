@@ -1,7 +1,7 @@
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Algebra.Module.Alternating.Basic
-import Mathlib.Analysis.NormedSpace.Alternating.Basic
-import Mathlib.Analysis.NormedSpace.OperatorNorm.Mul
+import Mathlib.Analysis.Normed.Module.Alternating.Basic
+import Mathlib.Analysis.Normed.Operator.Mul
 
 noncomputable section
 suppress_compilation
@@ -60,7 +60,7 @@ def _root_.LinearIsometryEquiv.flipAlternating :
 -- TODO work out LinearIsometryEquiv from above to use here
 def compContinuousAlternatingMap₂ (f : N →L[𝕜] N' →L[𝕜] N'')
     (g : M [⋀^ι]→L[𝕜] N) (h : M' [⋀^ι']→L[𝕜] N') : M [⋀^ι]→L[𝕜] M' [⋀^ι']→L[𝕜] N'' :=
-  (((ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 M' N' N'').flip h).comp
+  (((ContinuousLinearMap.compContinuousAlternatingMapCLM (ι := ι') 𝕜 M' N' N'').flip h).comp
     f).compContinuousAlternatingMap g
 
 theorem compContinuousAlternatingMap₂_apply (f : N →L[𝕜] N' →L[𝕜] N'')

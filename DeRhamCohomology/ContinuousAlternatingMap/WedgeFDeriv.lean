@@ -131,7 +131,7 @@ def wedgeCLM (f : N →L[𝕜] N' →L[𝕜] N'') :
     (Fintype.card (Equiv.Perm.ModSumCongr (Fin m) (Fin n)) * ‖f‖)
     fun g h => by
       rw [mul_assoc, mul_assoc]
-      simpa only [mul_assoc] using norm_wedge_le f g h
+      simpa only [mul_assoc, LinearMap.mk₂_apply] using norm_wedge_le f g h
 
 @[simp]
 theorem wedgeCLM_apply (f : N →L[𝕜] N' →L[𝕜] N'') (g : M [⋀^Fin m]→L[𝕜] N)
@@ -188,7 +188,7 @@ variable
 continuous linear map `L`. This is the quotient-free part of the wedge/uncurry interaction. -/
 theorem uncurryFin_compContinuousAlternatingMapCLM (L : N →L[𝕜] G)
     (A : E →L[𝕜] (E [⋀^Fin m]→L[𝕜] N)) :
-    uncurryFin ((ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 E N G L).comp A) =
+    uncurryFin ((ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 E N G (Fin m) L).comp A) =
       L.compContinuousAlternatingMap (uncurryFin A) := by
   ext w
   simp only [uncurryFin_apply, ContinuousLinearMap.compContinuousAlternatingMap_coe,
@@ -212,7 +212,7 @@ and it lets us feed `compContinuousAlternatingMap₂` to
 theorem compContinuousAlternatingMap₂_eq_comp (f : N →L[𝕜] N' →L[𝕜] N'')
     (g : E [⋀^Fin m]→L[𝕜] N) (h : E [⋀^Fin n]→L[𝕜] N') :
     f.compContinuousAlternatingMap₂ g h =
-      (((ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 E N' N'').flip h).comp
+      (((ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 E N' N'' (Fin n)).flip h).comp
         f).compContinuousAlternatingMap g :=
   rfl
 
@@ -627,7 +627,7 @@ theorem fibre_identity
       -- the marked slot index of `τ`
       have hmark : τ (Sum.inl (sl⁻¹ 0)) = insSumEquiv.symm x := by
         rw [hτ, Equiv.Perm.mul_apply, Equiv.sumCongr_apply, Sum.map_inl,
-          Equiv.Perm.apply_inv_self, insPerm, Equiv.trans_apply, insHat_inl_zero]
+          Equiv.Perm.inv_def, Equiv.apply_symm_apply, insPerm, Equiv.trans_apply, insHat_inl_zero]
       have hi0 : (τ.symm (insSumEquiv.symm x)).elim id (fun _ => 0) = sl⁻¹ 0 := by
         rw [← hmark, Equiv.symm_apply_apply, Sum.elim_inl, id]
       have hmx : markedOut τ (sl⁻¹ 0) = x := by rw [markedOut, hmark, Equiv.apply_symm_apply]
@@ -720,8 +720,6 @@ theorem uncurryFin_uncurryFinAdd_left
   rw [uncurryFin_apply]
   simp_rw [hΨ, uncurryFinAdd, domDomCongr_apply, uncurrySum_apply,
     ContinuousMultilinearMap.sum_apply]
-  conv_rhs => erw [domDomCongr_apply, domDomCongr_apply, uncurrySum_apply,
-    ContinuousMultilinearMap.sum_apply]
   exact uncurryFin_uncurryFinAdd_left_aux Φ u
 
 /-- **Commutation lemma A (left slot).** Uncurrying (prepending a derivative slot) commutes with
@@ -734,9 +732,9 @@ theorem uncurryFin_precompL_wedge (f : N →L[𝕜] N' →L[𝕜] N'')
   -- Abbreviate the fixed post-composition `L = ((compCAMCLM …).flip h).comp f`, so that
   -- `f.compCAM₂ · h = L.compCAM ·`, and set `Φ x = L.compCAM (A x)`.
   set L : N →L[𝕜] (E [⋀^Fin n]→L[𝕜] N'') :=
-    ((ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 E N' N'').flip h).comp f with hL
+    ((ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 E N' N'' (Fin n)).flip h).comp f with hL
   set Φ : E →L[𝕜] (E [⋀^Fin m]→L[𝕜] (E [⋀^Fin n]→L[𝕜] N'')) :=
-    (ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 E N (E [⋀^Fin n]→L[𝕜] N'') L).comp A
+    (ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 E N (E [⋀^Fin n]→L[𝕜] N'') (Fin m) L).comp A
     with hΦ
   -- The RHS: rewrite `wedge_product (uncurryFin A) h f` as `uncurryFinAdd (uncurryFin Φ)`.
   have hRHS : wedge_product (uncurryFin A) h f = uncurryFinAdd (uncurryFin Φ) := by
@@ -904,7 +902,7 @@ theorem identityA (g : E [⋀^Fin (m + 1)]→L[𝕜] N) (h : E [⋀^Fin (n + 1)]
     | _ τ =>
       rcases h0 : τ⁻¹ (Sum.inl 0) with i₀ | j₀
       · refine ⟨Quotient.mk'' (restPerm τ i₀), Finset.mem_univ _, ?_⟩
-        have hτ : τ (Sum.inl i₀) = Sum.inl 0 := by rw [← h0, Equiv.Perm.apply_inv_self]
+        have hτ : τ (Sum.inl i₀) = Sum.inl 0 := by rw [← h0]; simp
         have hmark : markedOut τ i₀ = 0 := by rw [markedOut, hτ, insSumEquiv_inl_zero]
         simp only [proj_mk]
         rw [← hmark, insPerm_markedOut_restPerm, Quotient.eq'', QuotientGroup.leftRel_apply]
@@ -1296,7 +1294,8 @@ theorem identityB (g : E [⋀^Fin (m + 1)]→L[𝕜] N) (h : E [⋀^Fin (n + 1)]
       · set τ' := τ * Equiv.sumCongr (Equiv.refl (Fin (m + 1))) j₀.cycleRange.symm with hτ'def
         have hτ' : τ' (Sum.inr 0) = Sum.inl 0 := by
           rw [hτ'def, Equiv.Perm.mul_apply, Equiv.sumCongr_apply, Sum.map_inr,
-            Fin.cycleRange_symm_zero, ← h0, Equiv.Perm.apply_inv_self]
+            Fin.cycleRange_symm_zero, ← h0]
+          simp
         refine ⟨Quotient.mk'' (restPermR τ'), Finset.mem_univ _, ?_⟩
         simp only [projR_mk]
         rw [insPermR_restPermR τ' hτ', hτ'def, Quotient.eq'', QuotientGroup.leftRel_apply]

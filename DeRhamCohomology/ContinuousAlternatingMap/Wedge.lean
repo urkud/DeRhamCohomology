@@ -1,5 +1,5 @@
-import Mathlib.Analysis.NormedSpace.Alternating.Basic
-import Mathlib.Analysis.NormedSpace.OperatorNorm.Mul
+import Mathlib.Analysis.Normed.Module.Alternating.Basic
+import Mathlib.Analysis.Normed.Operator.Mul
 import DeRhamCohomology.ContinuousAlternatingMap.Curry
 import DeRhamCohomology.Alternating.Basic
 import DeRhamCohomology.Equiv.Fin
@@ -57,35 +57,10 @@ lemma addAssocPerm_symm_addAssocPerm (σ₁ : Equiv.Perm ((Fin m ⊕ Fin n) ⊕ 
     addAssocPerm.symm (addAssocPerm σ₁) = σ₁ := by
   exact Equiv.symm_apply_apply addAssocPerm σ₁
 
--- open Equiv.Perm in
--- lemma addAssocPerm_spec (a b : Equiv.Perm ((Fin m ⊕ Fin n) ⊕ Fin p))
---     (h : (QuotientGroup.leftRel (Equiv.Perm.sumCongrHom (Fin m ⊕ Fin n) (Fin p)).range) a b) :
---     (Quot.mk (QuotientGroup.leftRel (sumCongrHom (Fin n) (Fin m)).range) ∘ addAssocPerm) a =
---       (Quot.mk (QuotientGroup.leftRel (sumCongrHom (Fin n) (Fin m)).range) ∘ addAssocPerm) b := by
---   apply Quot.sound
---   rw [@QuotientGroup.leftRel_apply] at h ⊢
---   simp only [sumCommPerm, Equiv.permCongr_def]
---   rw [inv_def, mul_def]
---   sorry
-
 @[simp]
 lemma sign_addAssocPerm (σ₁ : Equiv.Perm ((Fin m ⊕ Fin n) ⊕ Fin p)) :
     Equiv.Perm.sign (addAssocPerm σ₁) = Equiv.Perm.sign σ₁ := by
   simp only [addAssocPerm, Equiv.Perm.sign_permCongr]
-
--- open Equiv.Perm in
--- @[simps!]
--- def finAssoc_equiv : ModSumCongr (Fin (m + n)) (Fin p) ≃ ModSumCongr (Fin m) (Fin (n + p)) where
---   toFun := Quot.lift (Quot.mk _ ∘ addAssocPerm) _
---   invFun := Quot.lift (Quot.mk _ ∘ addAssocPerm) _
---   left_inv := by
---     intro x
---     rcases x with ⟨σ₁⟩
---     simp
---   right_inv := by
---     intro x
---     rcases x with ⟨σ₁⟩
---     simp
 
 /- Associativity of multiplication wedge product (`wedge_mul_assoc`) is proved in
 `DeRhamCohomology.ContinuousAlternatingMap.WedgeAssoc`, since the argument routes through the
@@ -242,11 +217,11 @@ def finAddCongr_equiv : ModSumCongr (Fin m) (Fin n) ≃ ModSumCongr (Fin n) (Fin
   left_inv := by
     intro x
     rcases x with ⟨σ₁⟩
-    simp
+    exact congrArg (Quot.mk _) (by simp)
   right_inv := by
     intro x
     rcases x with ⟨σ₁⟩
-    simp
+    exact congrArg (Quot.mk _) (by simp)
 
 @[simps!]
 def sumCommPerm : Equiv.Perm (Fin m ⊕ Fin n) ≃ Equiv.Perm (Fin n ⊕ Fin m) :=
@@ -296,22 +271,23 @@ def finAddFlip_equiv : ModSumCongr (Fin m) (Fin n) ≃ ModSumCongr (Fin n) (Fin 
   left_inv := by
     intro x
     rcases x with ⟨σ₁⟩
-    simp
+    exact congrArg (Quot.mk _) (by simp)
   right_inv := by
     intro x
     rcases x with ⟨σ₁⟩
-    simp
+    exact congrArg (Quot.mk _) (by simp)
 
 lemma finRotate_pow_apply {N : ℕ} [NeZero N] (k : ℕ) (i : Fin N) :
-    ((finRotate N) ^ k) i = i + (k : Fin N) := by
+    ((finRotate N) ^ k) i = i + Fin.ofNat N k := by
   induction k with
-  | zero => simp
+  | zero => simp [Fin.ofNat]
   | succ j ih =>
     rw [pow_succ', Equiv.Perm.mul_apply, ih]
     obtain ⟨N', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne N)
     rw [finRotate_succ_apply]
-    push_cast
-    ring
+    ext
+    simp only [Fin.ofNat, Fin.add_def, Fin.val_one', Fin.val_mk]
+    simp [Nat.add_mod_mod, Nat.mod_add_mod, Nat.add_assoc]
 
 lemma sign_finRotate_pow (n m : ℕ) :
     Equiv.Perm.sign ((finRotate (n+m)) ^ m) = (-1)^(m*n) := by
@@ -321,6 +297,7 @@ lemma sign_finRotate_pow (n m : ℕ) :
   · obtain ⟨m', rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm.ne'
     rw [show n + (m'+1) = (n+m') + 1 by omega, sign_finRotate, ← pow_mul]
     apply neg_one_pow_congr
+    simp only [add_tsub_cancel_right, Nat.succ_eq_add_one]
     rw [Nat.even_mul, Nat.even_mul, Nat.even_add, Nat.even_add_one]
     tauto
 
@@ -344,7 +321,7 @@ lemma sumRotatePerm_conj (x : Fin n ⊕ Fin m) :
     rw [finRotate_pow_apply]
     simp only [sumRotatePerm, finSumAddCongr, Equiv.trans_apply, Equiv.sumComm_apply, Sum.swap_inl,
       finSumFinEquiv_apply_right, finSumFinEquiv_apply_left, Equiv.apply_symm_apply]
-    rw [Fin.ext_iff, Fin.val_add, Fin.val_natCast]
+    rw [Fin.ext_iff, Fin.val_add, Fin.ofNat, Fin.val_mk]
     simp only [finAddCongr, finCongr_apply, Fin.coe_cast, Fin.coe_natAdd, Fin.coe_castAdd]
     rw [Nat.mod_eq_of_lt (show m < n + m by omega),
       Nat.mod_eq_of_lt (show (k:ℕ) + m < n + m by omega)]
@@ -354,7 +331,7 @@ lemma sumRotatePerm_conj (x : Fin n ⊕ Fin m) :
     rw [finRotate_pow_apply]
     simp only [sumRotatePerm, finSumAddCongr, Equiv.trans_apply, Equiv.sumComm_apply, Sum.swap_inr,
       finSumFinEquiv_apply_right, finSumFinEquiv_apply_left, Equiv.apply_symm_apply]
-    rw [Fin.ext_iff, Fin.val_add, Fin.val_natCast]
+    rw [Fin.ext_iff, Fin.val_add, Fin.ofNat, Fin.val_mk]
     simp only [finAddCongr, finCongr_apply, Fin.coe_cast, Fin.coe_natAdd, Fin.coe_castAdd]
     rcases Nat.eq_zero_or_pos n with hn | hn
     · subst hn
@@ -508,10 +485,12 @@ lemma sumCommPerm_eqFin_spec (a b : Equiv.Perm (Fin m ⊕ Fin m))
   rw [@QuotientGroup.leftRel_apply] at h ⊢
   simp only [sumCommPerm_eqFin, EquivLike.coe_coe, MulAut.conj_apply, sumComm_inv,
     mul_assoc, mul_inv_rev, sumCongrHom_apply, Prod.exists]
-  have (c) : Equiv.sumComm (Fin m) (Fin m) * (Equiv.sumComm (Fin m) (Fin m) * c) = c := by
+  have hc : ∀ c : Equiv.Perm (Fin m ⊕ Fin m),
+      Equiv.sumComm (Fin m) (Fin m) * (Equiv.sumComm (Fin m) (Fin m) * c) = c := by
+    intro c
     ext
     simp [mul_def]
-  rw[this]
+  rw [hc]
   simp at h
   rcases h with ⟨σ, τ, h⟩
   rw[← mul_assoc _ b, ← h]
@@ -536,36 +515,11 @@ def finAddFlip_equiv_eqFin : ModSumCongr (Fin m) (Fin m) ≃ ModSumCongr (Fin m)
   left_inv := by
     intro x
     rcases x with ⟨σ₁⟩
-    simp
+    exact congrArg (Quot.mk _) (by simp)
   right_inv := by
     intro x
     rcases x with ⟨σ₁⟩
-    simp
-
--- UNUSED functionality
-lemma domDomCongr_finAddFlip_wedge_self (g : M [⋀^Fin m]→L[ℝ] ℝ) :
-    domDomCongr finAddFlip (g∧[ℝ]g) = (g∧[ℝ]g) := by
-  ext x
-  rw[wedge_product_mul, uncurryFinAdd, domDomCongr_apply, domDomCongr_apply, uncurrySum_apply, ContinuousMultilinearMap.sum_apply,
-    wedge_product_mul, uncurryFinAdd, domDomCongr_apply, uncurrySum_apply, ContinuousMultilinearMap.sum_apply]
-  conv_rhs => rw[← Equiv.sum_comp finAddFlip_equiv_eqFin]
-  apply Finset.sum_congr rfl
-  rintro σ -
-  rcases σ with ⟨σ₁⟩
-  simp only [Function.comp_apply, finAddFlip_equiv_eqFin_apply]
-  rw[uncurrySum.summand_mk]
-  rw[uncurrySum.summand_mk]
-  rw[ContinuousMultilinearMap.smul_apply, ContinuousMultilinearMap.domDomCongr_apply,
-    ContinuousMultilinearMap.uncurrySum_apply, ContinuousMultilinearMap.flipMultilinear_apply,
-    coe_toContinuousMultilinearMap, ContinuousMultilinearMap.flipAlternating_apply,
-    coe_toContinuousMultilinearMap, ContinuousLinearMap.compContinuousAlternatingMap₂_apply,
-    ContinuousLinearMap.mul_apply']
-  rw[ContinuousMultilinearMap.smul_apply, ContinuousMultilinearMap.domDomCongr_apply,
-    ContinuousMultilinearMap.uncurrySum_apply, ContinuousMultilinearMap.flipMultilinear_apply,
-    coe_toContinuousMultilinearMap, ContinuousMultilinearMap.flipAlternating_apply,
-    coe_toContinuousMultilinearMap, ContinuousLinearMap.compContinuousAlternatingMap₂_apply,
-    ContinuousLinearMap.mul_apply']
-  simp [Function.comp_def, finAddFlip, mul_comm]
+    exact congrArg (Quot.mk _) (by simp)
 
 /- Corollary of `wedge_antisymm` saying that a wedge of g with itself is
 zero if m is odd. -/

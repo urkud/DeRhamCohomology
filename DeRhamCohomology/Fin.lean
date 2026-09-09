@@ -8,14 +8,14 @@ variable {n : ℕ} {α : Fin (n + 1) → Sort*}
 
 theorem succAbove_succ_eq_succAbove_castSucc {i j : Fin n} (h : i ≠ j) :
     i.succ.succAbove j = i.castSucc.succAbove j := by
-  rcases h.lt_or_lt with hlt | hlt
+  rcases h.lt_or_gt with hlt | hlt
   · rw [succAbove_succ_of_lt _ _ hlt, succAbove_castSucc_of_le _ _ hlt.le]
   · rw [succAbove_succ_of_le _ _ hlt.le, succAbove_castSucc_of_lt _ _ hlt]
 
 theorem insertNth_succ {α : Sort*} (p : Fin n) (a : α) (x : Fin n → α) :
     p.succ.insertNth a x = p.castSucc.insertNth a x ∘ Equiv.swap p.castSucc p.succ := by
   ext j
-  cases' j using p.succ.succAboveCases with j
+  refine p.succ.succAboveCases ?_ (fun j ↦ ?_) j
   · simp
   · rw [insertNth_apply_succAbove, comp_apply]
     rcases eq_or_ne j p with rfl | hne

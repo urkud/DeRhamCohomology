@@ -1,4 +1,5 @@
 import DeRhamCohomology.Alternating.Basic
+import DeRhamCohomology.ContinuousAlternatingMap.Alternatization
 import DeRhamCohomology.ContinuousAlternatingMap.Curry
 import DeRhamCohomology.ContinuousAlternatingMap.FDeriv
 import DeRhamCohomology.ContinuousAlternatingMap.Wedge

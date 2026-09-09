@@ -523,8 +523,12 @@ def mscCongr (eL : ι₁ ≃ ι₂) (eR : ν₁ ≃ ν₂) :
   toFun := Quot.lift (Quot.mk _ ∘ (Equiv.sumCongr eL eR).permCongr) (mscCongr_spec eL eR)
   invFun := Quot.lift (Quot.mk _ ∘ (Equiv.sumCongr eL.symm eR.symm).permCongr)
     (mscCongr_spec eL.symm eR.symm)
-  left_inv := by rintro ⟨σ⟩; simp [← Equiv.sumCongr_symm]
-  right_inv := by rintro ⟨σ⟩; simp [← Equiv.sumCongr_symm]
+  left_inv := by
+    rintro ⟨σ⟩
+    exact congrArg (Quot.mk _) (by simp [← Equiv.sumCongr_symm])
+  right_inv := by
+    rintro ⟨σ⟩
+    exact congrArg (Quot.mk _) (by simp [← Equiv.sumCongr_symm])
 
 @[simp] theorem mscCongr_mk (eL : ι₁ ≃ ι₂) (eR : ν₁ ≃ ν₂) (σ : Equiv.Perm (ι₁ ⊕ ν₁)) :
     mscCongr eL eR (Quotient.mk'' σ) = Quotient.mk'' ((Equiv.sumCongr eL eR).permCongr σ) := rfl

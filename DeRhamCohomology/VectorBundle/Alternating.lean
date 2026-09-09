@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Heather Macbeth
 -/
 
-import Mathlib.Analysis.NormedSpace.Alternating.Basic
+import Mathlib.Analysis.Normed.Module.Alternating.Basic
 import Mathlib.Topology.VectorBundle.Basic
 
 /-!
@@ -87,7 +87,7 @@ variable [∀ x, ContinuousSMul 𝕜 (E₂ x)]
 instance (x : B) : Module 𝕜 (⋀^ι⟮𝕜; F₁, E₁; F₂, E₂⟯ x) := by
   -- was delta_instance `Bundle.continuousAlternatingMap`, FIXME
   dsimp [Bundle.continuousAlternatingMap]
-  infer_instance
+  exact instModule
 
 end defs
 
@@ -187,11 +187,12 @@ theorem continuousOn_continuousAlternatingMapCoordChange
   have h₄ := (continuousOn_coordChange 𝕜 e₂ e₂')
   let s (q : (F₁ →L[𝕜] F₁) × (F₂ →L[𝕜] F₂)) :
       (F₁ →L[𝕜] F₁) × ((F₁ [⋀^ι]→L[𝕜] F₂) →L[𝕜] (F₁ [⋀^ι]→L[𝕜] F₂)) :=
-    (q.1, ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 F₁ F₂ F₂ q.2)
+    (q.1, ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 F₁ F₂ F₂ ι q.2)
   have hs : Continuous s :=
     continuous_id.prodMap
-      (ContinuousLinearMap.continuous (ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 F₁ F₂ F₂))
-  -- note: the following `refine` worked in Lean 3; in Lean 4 this times out so has been replaced by
+      (ContinuousLinearMap.continuous
+        (ContinuousLinearMap.compContinuousAlternatingMapCLM 𝕜 F₁ F₂ F₂ ι))
+    -- note: the following `refine` worked in Lean 3; in Lean 4 this times out so has been replaced by
   -- the `have`/`exact` pair with an explicitly-provided `s` argument
   -- refine ((continuous_snd.clm_comp
   --   ((ContinuousAlternatingMap.compContinuousLinearMapL_continuous 𝕜 ι F₁ F₂).comp
@@ -199,7 +200,7 @@ theorem continuousOn_continuousAlternatingMapCoordChange
   have' := ((continuous_snd.clm_comp
     ((ContinuousAlternatingMap.compContinuousLinearMapL_continuous 𝕜 ι F₁ F₂).comp
     continuous_fst)).comp hs).comp_continuousOn
-    (s := (e₁.baseSet ∩ e₂.baseSet ∩ (e₁'.baseSet ∩ e₂'.baseSet))) ((h₃.mono ?_).prod (h₄.mono ?_))
+    (s := (e₁.baseSet ∩ e₂.baseSet ∩ (e₁'.baseSet ∩ e₂'.baseSet))) ((h₃.mono ?_).prodMk (h₄.mono ?_))
   · exact this
   · mfld_set_tac
   · mfld_set_tac
@@ -223,14 +224,17 @@ def continuousAlternatingMap : Pretrivialization (F₁ [⋀^ι]→L[𝕜] F₂)
   map_source' _ h := ⟨h, Set.mem_univ _⟩
   map_target' _ h := h.1
   left_inv' := fun ⟨x, L⟩ ⟨h₁, h₂⟩ ↦ by
-    rw [TotalSpace.mk_inj]
-    dsimp [Bundle.continuousAlternatingMap]
-    ext v
-    refine (e₂.symmₗ_linearMapAt h₂ _).trans ?_
+    change E₁ x [⋀^ι]→L[𝕜] E₂ x at L
+    dsimp only [TotalSpace.proj, TotalSpace.snd]
+    refine TotalSpace.ext rfl ?_
     dsimp
     congr
-    ext i
-    exact e₁.symmₗ_linearMapAt h₁ _
+    show (_ : E₁ x [⋀^ι]→L[𝕜] E₂ x) = L
+    ext v
+    refine (e₂.symmₗ_linearMapAt h₂ _).trans ?_
+    refine congrArg L ?_
+    funext i
+    exact e₁.symmₗ_linearMapAt (R := 𝕜) h₁ _
   right_inv' := fun ⟨x, f⟩ ⟨⟨h₁, h₂⟩, _⟩ ↦ by
     ext v
     dsimp
@@ -251,19 +255,16 @@ instance continuousAlternatingMap.isLinear
     (Pretrivialization.continuousAlternatingMap 𝕜 ι e₁ e₂).IsLinear 𝕜 where
   linear x _ :=
   { map_add := fun L L' ↦ by
-      show ContinuousLinearMap.compContinuousAlternatingMapₗ 𝕜 _ _ _
-        (e₂.continuousLinearMapAt 𝕜 x)
-        (ContinuousAlternatingMap.compContinuousLinearMapₗ (e₁.symmL 𝕜 x) (L + L')) = _
-      rw [_root_.map_add, _root_.map_add]
-      rfl
+      ext
+      simp [Pretrivialization.continuousAlternatingMap, Pretrivialization.toFun']
+      exact map_add _ _ _
     map_smul := fun c L ↦ by
-      show ContinuousLinearMap.compContinuousAlternatingMapₗ 𝕜 _ _ _
-        (e₂.continuousLinearMapAt 𝕜 x)
-        (ContinuousAlternatingMap.compContinuousLinearMapₗ (e₁.symmL 𝕜 x) (c • L)) = _
-      rw [map_smul, map_smul]
-      rfl }
+      ext
+      simp [Pretrivialization.continuousAlternatingMap, Pretrivialization.toFun']
+      exact map_smul _ _ _ }
 
-theorem continuousAlternatingMap_apply (p : TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (⋀^ι⟮𝕜; F₁, E₁; F₂, E₂⟯)) :
+theorem continuousAlternatingMap_apply
+    (p : TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) (⋀^ι⟮𝕜; F₁, E₁; F₂, E₂⟯)) :
     (continuousAlternatingMap 𝕜 ι e₁ e₂) p =
     ⟨p.1, (e₂.continuousLinearMapAt 𝕜 p.1).compContinuousAlternatingMap <|
         p.2.compContinuousLinearMap <| e₁.symmL 𝕜 p.1⟩ :=
@@ -286,7 +287,7 @@ theorem continuousAlternatingMap_symm_apply' {b : B} (hb : b ∈ e₁.baseSet �
     (continuousAlternatingMap 𝕜 ι e₁ e₂).symm b L =
     (e₂.symmL 𝕜 b).compContinuousAlternatingMap
     (L.compContinuousLinearMap <| e₁.continuousLinearMapAt 𝕜 b) := by
-  rw [symm_apply]
+  rw [Pretrivialization.symm_apply]
   · rfl
   exact hb
 
@@ -304,8 +305,12 @@ theorem continuousAlternatingMapCoordChange_apply (b : B)
     Pretrivialization.continuousAlternatingMap_symm_apply' _ _ _ _ hb.1,
     e₂.coordChangeL_apply e₂' ⟨hb.1.2, hb.2.2⟩, H]
   rw [e₂'.coe_linearMapAt_of_mem hb.2.2]
-
-  -- FIXME this could ideally be combined with the previous simp
+  rw [← e₂.symmL_apply (R := 𝕜) hb.1.2]
+  congr 2
+  have hsymm : ⇑(Trivialization.symmL 𝕜 e₁' b) = e₁'.symm b := by
+    funext y
+    exact e₁'.symmL_apply (R := 𝕜) hb.2.1 y
+  rw [hsymm]
 
 end Pretrivialization
 
@@ -373,9 +378,13 @@ variable [he₁ : MemTrivializationAtlas e₁] [he₂ : MemTrivializationAtlas e
 /-- Given trivializations `e₁`, `e₂` in the atlas for vector bundles `E₁`, `E₂` over a base `B`,
 the induced trivialization for the continuous `ι`-slot alternating maps from `E₁` to `E₂`,
 whose base set is `e₁.baseSet ∩ e₂.baseSet`. -/
-def Trivialization.continuousAlternatingMap :
+def _root_.Bundle.Trivialization.continuousAlternatingMap :
     Trivialization (F₁ [⋀^ι]→L[𝕜] F₂) (π (F₁ [⋀^ι]→L[𝕜] F₂) ⋀^ι⟮𝕜; F₁, E₁; F₂, E₂⟯) :=
-  VectorPrebundle.trivializationOfMemPretrivializationAtlas _ ⟨e₁, e₂, he₁, he₂, rfl⟩
+  VectorPrebundle.trivializationOfMemPretrivializationAtlas
+    (Bundle.continuousAlternatingMap.vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂)
+    ⟨e₁, e₂, he₁, he₂, rfl⟩
+
+#check Bundle.Trivialization.continuousAlternatingMap
 
 instance _root_.Bundle.continuousAlternatingMap.memTrivializationAtlas :
     MemTrivializationAtlas (e₁.continuousAlternatingMap 𝕜 ι e₂ :
